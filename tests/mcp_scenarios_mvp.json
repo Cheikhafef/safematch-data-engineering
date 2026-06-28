@@ -1,0 +1,91 @@
+{
+  "description": "Matrice MCP — Scénarios de test MVP E2E",
+  "version": "2.0",
+  "date_mise_a_jour": "2026-06-09",
+  "legende": {
+    "Validé": "✅ Test passé avec succès",
+    "KO": "❌ Test échoué",
+    "À tester": "⏳ Pas encore testé"
+  },
+  "scenarios": [
+    {
+      "id": "S01",
+      "nom": "Inscription et profil",
+      "etapes": ["Créer user", "Compléter profil", "Valider géoloc", "Compléter questionnaire 7 questions"],
+      "resultat_attendu": "user créé, profil_complete=true, vecteur valide",
+      "resultat_observe": "14 users en base dont 4 SmokeUsers avec vecteurs valides",
+      "statut": "✅ Validé",
+      "date_validation": "2026-06-09"
+    },
+    {
+      "id": "S02",
+      "nom": "Score compatibilité SmokeUser1 ↔ SmokeUser2",
+      "etapes": ["SmokeUser1 vector valide", "SmokeUser2 vector valide", "Calcul score"],
+      "resultat_attendu_data": 87.4,
+      "resultat_observe": "Score data = 87.4%",
+      "statut": "✅ Validé",
+      "date_validation": "2026-06-09"
+    },
+    {
+      "id": "S03",
+      "nom": "Score compatibilité SmokeUser1 ↔ SmokeUser3",
+      "etapes": ["SmokeUser1 vector valide", "SmokeUser3 vector valide", "Calcul score"],
+      "resultat_attendu_data": 38.28,
+      "resultat_observe": "Score data = 38.28%",
+      "statut": "✅ Validé",
+      "date_validation": "2026-06-09"
+    },
+    {
+      "id": "S04",
+      "nom": "Invitation générée",
+      "etapes": ["User avec vecteur valide", "Système génère invitation"],
+      "resultat_attendu": "invitation créée, status=PENDING",
+      "resultat_observe": "10 invitations en base dont 9 PENDING",
+      "statut": "✅ Validé",
+      "date_validation": "2026-06-09"
+    },
+    {
+      "id": "S05",
+      "nom": "Acceptation invitation",
+      "etapes": ["SmokeUser2 accepte invitation de SmokeUser1", "POST /api/match/accept"],
+      "resultat_attendu": "status=ACCEPTED, match créé",
+      "resultat_observe": "1 invitation ACCEPTED, 1 match ACTIVE en base",
+      "statut": "✅ Validé",
+      "date_validation": "2026-06-09"
+    },
+    {
+      "id": "S06",
+      "nom": "Refus invitation",
+      "etapes": ["User refuse invitation", "POST /api/match/decline"],
+      "resultat_attendu": "status=DECLINED, pas de match",
+      "resultat_observe": "SmokeUser2 a refusé Léa — status=DECLINED confirmé en base",
+      "statut": "✅ Validé",
+      "date_validation": "2026-06-10"
+    },
+   
+    {
+      "id": "S07",
+      "nom": "Premier message",
+      "etapes": ["SmokeUser1 et SmokeUser2 en match", "Premier message envoyé"],
+      "resultat_attendu": "has_message=true, first_message_sent_at rempli",
+      "resultat_observe": "first_message_sent_at = 2026-06-08 14:54:13 ✅",
+      "statut": "✅ Validé",
+      "date_validation": "2026-06-09"
+    },
+    {
+      "id": "S08",
+      "nom": "Parcours complet E2E",
+      "etapes": ["Inscription", "Profil + questionnaire", "Invitation", "Acceptation", "Match", "Message"],
+      "resultat_attendu": "parcours MVP complet sans erreur",
+      "resultat_observe": "SmokeUser1→SmokeUser2 : inscription → invitation → acceptation → match → message ✅",
+      "statut": "✅ Validé",
+      "date_validation": "2026-06-09"
+    }
+  ],
+  "resume": {
+    "total": 8,
+    "valide": 8,
+    "ko": 0,
+    "a_tester": 0
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "description": "Matrice de validation E2E côté application Flutter",
+  "version": "3.5",
+  "date": "2026-06-19",
+  "objectif": "Vérifier que chaque étape du parcours MVP fonctionne depuis Flutter",
+  "deadline_mvp": "2026-06-21",
+  "legende": {
+    "✅ Validé": "Fonctionne depuis Flutter, confirmé en base",
+    "⚠️ Validé mock": "API OK mais testé uniquement via SmokeUsers ou mock",
+    "⏳ En cours": "Partiellement testé, validation E2E complète en attente",
+    "❌ Bloqué": "Problème détecté, action requise"
+  },
+  "etapes": [
+    {
+      "id": "E01",
+      "etape": "Inscription OTP",
+      "appel_api": "POST /api/auth/phone-login",
+      "statut": "✅ Validé",
+      "date_validation": "2026-06-16",
+      "verification_base": "user id=15 créé avec vrai firebase_uid (piSqAn9wLtZTzSWqAEhopa4blOS2)",
+      "note": "RÉSOLU — flow OTP réel → token Firebase → backend accepte. Confirmé par Denis avec numéro test +16505553434. Nuance Denis 17/06 : reste à valider en conditions SMS réelles (config APNs/iOS, sans appVerificationDisabledForTesting)."
+    },
+    {
+      "id": "E02",
+      "etape": "Création profil",
+      "appel_api": "PUT /api/profile",
+      "statut": "⏳ En cours",
+      "date_validation": null,
+      "verification_base": "PUT /api/profile testé le 19/06 sur SmokeUser1 (renommé TestMVP, orientation=HETEROSEXUAL, gender=MALE). Fix Denis mainPhotoUrl confirmé fonctionnel. Pas encore testé sur vrai user Firebase.",
+      "note": "Décision Salima reçue 2026-06-15. Fix Denis 18/06 : mainPhotoUrl null ne bloque plus (backend-test-00005-mlm). Test mock validé 19/06, en attente test sur vrai user.",
+      "action_requise": "Tester PUT /api/profile sur un vrai user Firebase pour valider complètement E02."
+    },
+    {
+      "id": "E03",
+      "etape": "Préférences",
+      "appel_api": "PUT /api/profile/preferences",
+      "statut": "⏳ En cours",
+      "date_validation": null,
+      "verification_base": "14/15 users avec max_distance_km_preference rempli. TestMVP (id=1) = 50km confirmé le 19/06. Pas encore testé sur vrai user Firebase (id=15).",
+      "note": "Décision Salima reçue 2026-06-15 : valeur par défaut ou collecte minimale.",
+      "action_requise": "Tester PUT /api/profile/preferences sur un vrai user Firebase."
+    },
+    {
+      "id": "E04",
+      "etape": "Questionnaire onboarding",
+      "appel_api": "GET /api/questionnaire/questions → POST start → POST {id}/answers → POST {id}/complete",
+      "statut": "✅ Validé",
+      "date_validation": "2026-06-17",
+      "verification_base": "46 questionnaires en base au 19/06. 11 nouveaux tests confirmés le 17/06 entre 08h23 et 12h03 par SmokeUser1, tous complétés.",
+      "note": "Questionnaire rebranché sur le nouveau design slider de Charles. Validé E2E sur backend-test par Abdallah : GET 200 + 9 POST 200."
+    },
+    {
+      "id": "E05",
+      "etape": "Réception invitations",
+      "appel_api": "GET /api/match/invitations",
+      "statut": "✅ Validé",
+      "date_validation": "2026-06-15",
+      "verification_base": "13 invitations en base",
+      "note": "Invitations visibles depuis Flutter"
+    },
+    {
+      "id": "E06",
+      "etape": "Acceptation invitation",
+      "appel_api": "POST /api/match/accept",
+      "statut": "✅ Validé",
+      "date_validation": "2026-06-17",
+      "verification_base": "4 ACCEPTED, 5 matches créés au total. 2 nouveaux matches le 17/06 (id=4 à 10h03, id=5 à 10h08), tous deux passés ACTIVE.",
+      "note": "Système d'expiration automatique confirmé fonctionnel (match id=3 EXPIRED proprement)."
+    },
+    {
+      "id": "E07",
+      "etape": "Refus invitation",
+      "appel_api": "POST /api/match/decline",
+      "statut": "✅ Validé",
+      "date_validation": "2026-06-15",
+      "verification_base": "6 DECLINED en base",
+      "note": "Profil décliné ne réapparaît pas"
+    },
+    {
+      "id": "E08",
+      "etape": "Premier message",
+      "appel_api": "POST /api/chat/send",
+      "statut": "✅ Validé",
+      "date_validation": "2026-06-17",
+      "verification_base": "4/13 invitations avec first_message_sent_at rempli. 2 nouveaux messages le 17/06 (10h03 et 10h08), matches passés ACTIVE juste après l'envoi.",
+      "note": "RÉSOLU — flow complet accept → match → premier message → activation confirmé en base. Chat validé E2E sur backend-test (mock Firestore). Update 17/06 (Denis) : endpoint GET /api/match/active mergé sur develop (retourne matchId, otherUserFirstName, otherUserPhotoUrl, chatId) — backend prêt pour intégration front sur la liste des conversations. Point restant : persistance/relecture des messages côté Firestore/Flutter."
+    }
+  ],
+  "anomalies_detectees": [
+    {
+      "id": "A01",
+      "date": "2026-06-15",
+      "etape": "E02",
+      "description": "Champ orientation manquant côté Flutter",
+      "source": "front",
+      "statut": "en cours — test mock validé 19/06 (orientation=HETEROSEXUAL sur TestMVP), en attente test sur vrai user Firebase"
+    },
+    {
+      "id": "A02",
+      "date": "2026-06-15",
+      "etape": "E03",
+      "description": "maxDistanceKm lié à géoloc non validée",
+      "source": "front",
+      "statut": "en cours — test mock validé 19/06 (max_distance=50 sur TestMVP), en attente test sur vrai user Firebase"
+    },
+    {
+      "id": "A03",
+      "date": "2026-06-15",
+      "etape": "E06",
+      "description": "Match id=3 PENDING non activé",
+      "source": "backend / data",
+      "statut": "résolu — PR mergée par Denis : scheduler automatique d'expiration mis en place, 398 tests validés (0 échec)"
+    },
+    {
+      "id": "A04",
+      "date": "2026-06-15",
+      "etape": "E01",
+      "description": "Bouton OTP ne lance pas _sendOtp() — flow contourné",
+      "source": "front",
+      "statut": "résolu — Abdallah a pushé front/otp-backend-connection, flow OTP réel câblé"
+    },
+    {
+      "id": "A05",
+      "date": "2026-06-15",
+      "etape": "E01",
+      "description": "Assets manquants : back_button.png, background_banner.png",
+      "source": "front",
+      "statut": "en cours — Charles a corrigé back_button.png/background_banner.png (flutter analyze clean), mais Denis a détecté au runtime que common_widgets.dart cherche enabled_back_button.png et disabled_back_button.png qui n'existent pas dans assets/images/buttons/"
+    },
+    {
+      "id": "A06",
+      "date": "2026-06-16",
+      "etape": "E06",
+      "description": "Match observé PENDING à 9h alors qu'attendu expiré",
+      "comportement_observe": "Erreur de fuseau horaire côté observation : expires_at en UTC (08:42 UTC = 10:42 heure FR), pas encore expiré à 9h heure locale",
+      "comportement_attendu": "Vérifier les dates en tenant compte du fuseau UTC vs heure locale",
+      "source": "data — erreur d'interprétation",
+      "statut": "résolu — confirmé par Denis : logique d'expiration automatique fonctionne via scheduler, invitation reste ACCEPTED en historique"
+    },
+    {
+      "id": "A07",
+      "date": "2026-06-16",
+      "etape": "E01",
+      "description": "Token Firebase réel valide généré côté Flutter, mais backend renvoie 401",
+      "comportement_observe": "Token claims aud=safe-5180b confirmé valide par Abdallah, POST /api/auth/phone-login retourne 401",
+      "comportement_attendu": "Backend accepte le token et crée/récupère le user",
+      "source": "backend",
+      "statut": "résolu — Abdallah a corrigé l'incohérence firebase_options.dart/GoogleService-Info.plist, backend accepte maintenant le token (user id=15 créé)"
+    },
+    {
+      "id": "A08",
+      "date": "2026-06-16",
+      "etape": "E01",
+      "description": "App Check / DeviceCheck bloque l'appel sur le device de Denis",
+      "comportement_observe": "Erreur 'App not registered' identifiée comme non-fatale par Abdallah. Le vrai blocage : appVerificationDisabledForTesting=true n'accepte que les numéros de test Firebase.",
+      "comportement_attendu": "Flow fonctionne avec un numéro de test configuré dans Firebase Console",
+      "source": "front — config Firebase Auth testing mode",
+      "statut": "résolu — confirmé par Denis avec numéro test +16505553434 : Cloud Run répond 200"
+    },
+    {
+      "id": "A09",
+      "date": "2026-06-17",
+      "etape": "E04",
+      "description": "Asset cursor.png manquant pour le slider questionnaire",
+      "comportement_observe": "assets/images/cursor.png utilisé dans le nouveau slider design (Charles) n'existe pas dans le repo, erreur au chargement",
+      "comportement_attendu": "Asset présent et chargé correctement",
+      "source": "front",
+      "statut": "ouvert — Charles va l'ajouter"
+    }
+  ],
+  "resume": {
+    "total": 8,
+    "valide": 6,
+    "en_cours": 2,
+    "bloque": 0,
+    "etapes_validees": ["E01", "E04", "E05", "E06", "E07", "E08"],
+    "etapes_en_cours": ["E02", "E03"],
+    "etapes_bloquees": [],
+    "anomalies_ouvertes": ["A09"],
+    "anomalies_en_cours": ["A01", "A02", "A05"],
+    "anomalies_resolues": ["A03", "A04", "A06", "A07", "A08"]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "description": "Événements data minimum à tracker pendant le MVP",
+  "version": "1.0",
+  "date": "2026-06-08",
+  "events": [
+    {
+      "id": "E01",
+      "nom": "user_registered",
+      "declencheur": "Inscription téléphone validée",
+      "donnees": ["user_id", "phone_hash", "timestamp", "platform"],
+      "critique": true
+    },
+    {
+      "id": "E02",
+      "nom": "profile_completed",
+      "declencheur": "Profil entièrement rempli",
+      "donnees": ["user_id", "gender", "age", "timestamp"],
+      "critique": true
+    },
+    {
+      "id": "E03",
+      "nom": "geoloc_validated",
+      "declencheur": "Géolocalisation activée",
+      "donnees": ["user_id", "timestamp", "permission_granted"],
+      "critique": true
+    },
+    {
+      "id": "E04",
+      "nom": "questionnaire_completed",
+      "declencheur": "Questionnaire 7 questions complété",
+      "donnees": ["user_id", "questionnaire_id", "relation_type", "timestamp"],
+      "critique": true
+    },
+    {
+      "id": "E05",
+      "nom": "invitation_received",
+      "declencheur": "Invitation hebdomadaire reçue",
+      "donnees": ["user_id", "candidate_user_id", "score_compatibilite", "timestamp"],
+      "critique": true
+    },
+    {
+      "id": "E06",
+      "nom": "invitation_accepted",
+      "declencheur": "Invitation acceptée",
+      "donnees": ["user_id", "candidate_user_id", "invitation_id", "timestamp"],
+      "critique": true
+    },
+    {
+      "id": "E07",
+      "nom": "invitation_declined",
+      "declencheur": "Invitation refusée",
+      "donnees": ["user_id", "candidate_user_id", "invitation_id", "timestamp"],
+      "critique": true
+    },
+    {
+      "id": "E08",
+      "nom": "match_created",
+      "declencheur": "Match créé après acceptation",
+      "donnees": ["match_id", "user_id_a", "user_id_b", "score_compatibilite", "timestamp"],
+      "critique": true
+    },
+    {
+      "id": "E09",
+      "nom": "conversation_created",
+      "declencheur": "Premier message envoyé",
+      "donnees": ["match_id", "user_id", "timestamp"],
+      "critique": true
+    },
+    {
+      "id": "E10",
+      "nom": "first_message_sent",
+      "declencheur": "Message texte envoyé dans la conversation",
+      "donnees": ["match_id", "user_id", "message_length", "timestamp"],
+      "critique": true
+    }
+  ],
+  "funnel_mvp": [
+    "user_registered",
+    "profile_completed",
+    "geoloc_validated",
+    "questionnaire_completed",
+    "invitation_received",
+    "invitation_accepted",
+    "match_created",
+    "conversation_created",
+    "first_message_sent"
+  ]
+}
+

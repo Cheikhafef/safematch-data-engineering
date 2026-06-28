@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  pipeline:
+    build: .
+    env_file:
+      - .env
+    volumes:
+      - ~/.config/gcloud:/root/.config/gcloud
+    command: python3 main.py
+
+  dashboard:
+    build: .
+    env_file:
+      - .env
+    volumes:
+      - ~/.config/gcloud:/root/.config/gcloud
+    ports:
+      - "8501:8501"
+    command: streamlit run dashboard.py --server.address 0.0.0.0
